@@ -20,7 +20,8 @@ n2db の使い方や内容などを説明するページ.
 
 - MimeTypeを指定することでファイルの種類を指定することができる.
 
-### 3. directory 構造　
+### 3. directory 構造
+- configファイルの中身は今度別のページを作ります.
 #### Drive
 ```
 /Mydrive/NECST_FILE_IO/Monitor/Project/Table/year/month/"Table-yyyymmdd"
