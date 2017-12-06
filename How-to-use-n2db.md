@@ -22,7 +22,7 @@ n2db の使い方や内容などを説明するページ.
 ### directory 構造　
 #### Drive
 ```
-/Mydrive/NECST_FILE_IO/Monitor/Project/Table/year/month/"Table-yyyymmdd" (spreadsheet)
+/Mydrive/NECST_FILE_IO/Monitor/Project/Table/year/month/"Table-yyyymmdd"
                           |       |
                           |       LTablename.cnf                       
                           LPROJECTname.cnf
