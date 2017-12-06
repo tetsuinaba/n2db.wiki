@@ -22,10 +22,14 @@ cd <インストールしたいdirectory>
 git clone https://github.com/tetsuinaba/n2db n2db
 ```
 
-### 2. Google APIのOAuthクライアント# の作成
+### 2. Google APIのOAuthクライアント の作成
+Google APIを使用するためのアカウントを作成します。
+
 ここにやり方が詳しく書いてある
+
 [参考リンク : PythonでGoogleドライブに画像をアップロード -- https://qiita.com/akabei/items/f25e4f79dd7c2f754f0e](https://qiita.com/akabei/items/f25e4f79dd7c2f754f0e)
 
+#### 手順はこんな感じ
 - 通常のGoogleアカウントを一つ用意する
 - [Google Developers Console](https://console.developers.google.com/) にアクセス
 - ダッシュボードからプロジェクトを作成
@@ -33,6 +37,39 @@ git clone https://github.com/tetsuinaba/n2db n2db
     - 「OAuthクライアントIDを作成するには、まず同意画面でサービス名を設定する必要があります。」と表示されたら"同意画面を設定"
     - OAuth同意画面から「ユーザーに表示するサービス名」を適当に入力
     - アプリケーションの種類 --> その他 (ここでそれ以外の選択肢を選ぶとどうなるのかは知らないです)
-    - OAuthクライアントのIDとシークレットが表示される. 特にメモはいらない.
+    - OAuthクライアントのIDとシークレットが表示される. コピッておくと後で少し楽.
 - 認証情報からJSONファイルをダウンロード (右側のダウンロードボタンから)
 - Google Developers Console のライブラリから Google Drive API を有効にする
+
+### 3. 初期設定をする
+#### 3.1. setting.yamlの作成
+```n2db/``` に以下の内容のファイル = setting.yaml を作成する.
+
+pydriveで認証を行うときにこのファイルが参照される.
+
+<>で囲んである3箇所をそれぞれのものに書き換えて作成.
+- クライアントID : 2節で表示されたID. コピッてなかったらjsonファイルに書いてある.
+- クライアントシークレット : こちらも先ほど作成されたやつ. 同じくjsonファイルに書いてある.
+- credentials.json : pydriveの認証の時に参照されるjsonファイルの名前. デフォルトが "credentials.json" .
+    - 最初に認証する時はこのファイルは存在しなくていい  --> 認証後に指定した名前でjsonファイルが生成される.
+    - ```n2db/``` 以外の場所からデータベースを操作したい場合はここを絶対パスで指定しないとFileNotFoundError吐かれます.
+    - 後で編集しても大丈夫. = 最初は"credentials.json"にしておいて、認証後に絶対パスに書き換える(私はこれでやりました).
+
+
+```yaml:setting.yaml
+client_config_backend: settings
+client_config:
+  client_id: <クライアントID>
+  client_secret: <クライアントシークレット>
+
+save_credentials: True
+save_credentials_backend: file
+save_credentials_file: <credentials.json>
+
+get_refresh_token: True
+
+oauth_scope:
+  - https://www.googleapis.com/auth/drive.file
+  - https://www.googleapis.com/auth/drive.install
+```
+
