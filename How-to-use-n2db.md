@@ -2,7 +2,7 @@
 n2db の使い方や内容などを説明するページ.
 
 ## 基本的なあれやこれや
-### n2db モジュールの構成
+### 1. n2db モジュールの構成
 - n2db.py : メインスクリプト. ユーザーは基本的にここを使う
 
 - n2gdrive.py : Pydrive を扱うためのモジュール
@@ -11,7 +11,7 @@ n2db の使い方や内容などを説明するページ.
 
 - install.py : 初期のディレクトリ構成をsetupするスクリプト. 現段階でも受信機系は完成. 今後要検討.
 
-### n2dbによるGoogle driveの管理
+### 2. n2dbによるGoogle driveの管理
 - Google drive は各ファイルに ID が振ってある. そのIDを指定することでファイルを取得する.
     - フォルダ内にファイルやフォルダを作成する場合は親フォルダのIDが必要.
 
@@ -20,7 +20,7 @@ n2db の使い方や内容などを説明するページ.
 
 - MimeTypeを指定することでファイルの種類を指定することができる.
 
-### directory 構造　
+### 3. directory 構造　
 #### Drive
 ```
 /Mydrive/NECST_FILE_IO/Monitor/Project/Table/year/month/"Table-yyyymmdd"
