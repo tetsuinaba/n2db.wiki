@@ -1,5 +1,3 @@
-# How to Setup n2db 
-
 ## 概要
 n2dbのSetup方法をまとめたページです。
 
