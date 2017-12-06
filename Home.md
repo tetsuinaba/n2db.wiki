@@ -50,13 +50,13 @@ pydriveで認証を行うときにこのファイルが参照される.
 <>で囲んである3箇所をそれぞれのものに書き換えて作成.
 - クライアントID : 2節で表示されたID. コピッてなかったらjsonファイルに書いてある.
 - クライアントシークレット : こちらも先ほど作成されたやつ. 同じくjsonファイルに書いてある.
-- credentials.json : pydriveの認証の時に参照されるjsonファイルの名前. デフォルトが "credentials.json" .
+- credentials.json : pydriveの認証の時に参照されるjsonファイルの名前.
     - 最初に認証する時はこのファイルは存在しなくていい  --> 認証後に指定した名前でjsonファイルが生成される.
     - ```n2db/``` 以外の場所からデータベースを操作したい場合はここを絶対パスで指定しないとFileNotFoundError吐かれます.
     - 後で編集しても大丈夫. = 最初は"credentials.json"にしておいて、認証後に絶対パスに書き換える(私はこれでやりました).
 
-
-```yaml:setting.yaml
+yaml:setting.yaml
+```
 client_config_backend: settings
 client_config:
   client_id: <クライアントID>
@@ -73,3 +73,26 @@ oauth_scope:
   - https://www.googleapis.com/auth/drive.install
 ```
 
+#### 3.2. 1回認証を行なってみる
+一番最初に認証した際はWebページに飛んで認証許可をする必要がある.
+
+Ipythonなどで以下の内容を流してみると、自動的にWebページに飛ぶ.
+
+指示に従って、許可ボタンを押せばok
+
+自動的にcredentials.jsonも作られているはず.
+
+この認証後、一定時間(~5分くらい?)経たないと再度アクセスできないことがあるようです. 
+
+もしその症状が出たら、少し待ちましょう.
+
+```python:InitialAuth.py
+from pydrive.auth import GoogleAuth
+from pydrive.drive import GoogleDrive
+
+gauth = GoogleAuth()
+gauth.CommandLineAuth()
+drive = GoogleDrive(gauth)
+```
+
+これにて Setup は終了です. お疲れ様でした.
