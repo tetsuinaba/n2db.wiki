@@ -1,9 +1,9 @@
-## 概要
+# 概要
 n2dbのSetup方法をまとめたページです。
 
-## Setup
-### 1. インストール
-#### 1.1. 関連モジュール
+# Setup
+## 1. インストール
+### 1.1. 関連モジュール
 まずはgoogle driveを扱うのに必要となるモジュール類を計算機にインストールする。
 
 ```
@@ -13,21 +13,21 @@ pip install --upgrade google-api-python-client
 pip install PyDrive
 ```
 
-#### 1.2. n2dbのインストール
+### 1.2. n2dbのインストール
 Gitからn2dbをインストールします。
 ```
 cd <インストールしたいdirectory>
 git clone https://github.com/tetsuinaba/n2db n2db
 ```
 
-### 2. Google APIのOAuthクライアント の作成
+## 2. Google APIのOAuthクライアント の作成
 Google APIを使用するためのアカウントを作成します。
 
 ここにやり方が詳しく書いてある
 
 [参考リンク : PythonでGoogleドライブに画像をアップロード -- https://qiita.com/akabei/items/f25e4f79dd7c2f754f0e](https://qiita.com/akabei/items/f25e4f79dd7c2f754f0e)
 
-#### 手順はこんな感じ
+### 手順はこんな感じ
 - 通常のGoogleアカウントを一つ用意する
 - [Google Developers Console](https://console.developers.google.com/) にアクセス
 - ダッシュボードからプロジェクトを作成
@@ -39,8 +39,8 @@ Google APIを使用するためのアカウントを作成します。
 - 認証情報からJSONファイルをダウンロード (右側のダウンロードボタンから)
 - Google Developers Console のライブラリから Google Drive API を有効にする
 
-### 3. 初期設定をする
-#### 3.1. settings.yamlの作成
+## 3. 初期設定をする
+### 3.1. settings.yamlの作成
 ```n2db/``` に以下の内容のファイル = settings.yaml を作成する.
 
 pydriveで認証を行うときにこのファイルがデフォルトで参照される.
@@ -71,7 +71,7 @@ oauth_scope:
   - https://www.googleapis.com/auth/drive.install
 ```
 
-#### 3.2. 1回認証を行なってみる
+### 3.2. 1回認証を行なってみる
 一番最初に認証した際はWebページに飛んで認証許可をする必要がある.
 
 Ipythonなどで以下の内容を流してみると、自動的にWebページに飛ぶ.
