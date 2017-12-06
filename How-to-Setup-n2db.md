@@ -93,4 +93,10 @@ gauth.CommandLineAuth()
 drive = GoogleDrive(gauth)
 ```
 
+#### 4. drive上にディレクトリを展開する
+- install.py を作成して、一度にできるようにする. 現在開発中です.
+    - Monitor以上層と受信機PJTはすでに動作確認済みです.
+
+- 各テーブルのconfigファイルにcolumnの情報を一括で追記するスクリプトも要開発.
+
 これにて Setup は終了です. お疲れ様でした.
