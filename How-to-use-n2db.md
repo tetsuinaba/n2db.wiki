@@ -28,7 +28,7 @@ n2db.INSERT(pjt, table, data, wks_num=1)
 
 - その日のSheetが無かったら自動的に作成する
 
-- その月のフォルダや年のフォルダが無かった場合も自動で作成 --> configファイルに id を記入
+- その月のフォルダや年のフォルダが無かった場合も自動で作成 --> configファイルにidを自動記入
 
 #### parameters
 - pjt : project name
