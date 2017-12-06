@@ -1,7 +1,7 @@
-# Welcome to the n2db wiki!
+# How to Setup n2db 
 
 ## 概要
-n2dbの使い方をまとめたページです。
+n2dbのSetup方法をまとめたページです。
 
 ## Setup
 ### 1. インストール
@@ -42,12 +42,12 @@ Google APIを使用するためのアカウントを作成します。
 - Google Developers Console のライブラリから Google Drive API を有効にする
 
 ### 3. 初期設定をする
-#### 3.1. setting.yamlの作成
-```n2db/``` に以下の内容のファイル = setting.yaml を作成する.
+#### 3.1. settings.yamlの作成
+```n2db/``` に以下の内容のファイル = settings.yaml を作成する.
 
-pydriveで認証を行うときにこのファイルが参照される.
+pydriveで認証を行うときにこのファイルがデフォルトで参照される.
 
-<>で囲んである3箇所をそれぞれのものに書き換えて作成.
+< >で囲んである3箇所をそれぞれのものに書き換えて作成.
 - クライアントID : 2節で表示されたID. コピッてなかったらjsonファイルに書いてある.
 - クライアントシークレット : こちらも先ほど作成されたやつ. 同じくjsonファイルに書いてある.
 - credentials.json : pydriveの認証の時に参照されるjsonファイルの名前.
@@ -55,7 +55,7 @@ pydriveで認証を行うときにこのファイルが参照される.
     - ```n2db/``` 以外の場所からデータベースを操作したい場合はここを絶対パスで指定しないとFileNotFoundError吐かれます.
     - 後で編集しても大丈夫. = 最初は"credentials.json"にしておいて、認証後に絶対パスに書き換える(私はこれでやりました).
 
-yaml:setting.yaml
+yaml:settings.yaml
 ```
 client_config_backend: settings
 client_config:
