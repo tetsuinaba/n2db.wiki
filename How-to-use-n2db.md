@@ -119,6 +119,11 @@ n2db.SELECT(table, start, end)
     - Type : string
     - format : "YYYY-mm-dd HH:MM:SS"
 
+#### returns
+- data : 
+    - Type : string list
+    - example : see sample code
+
 #### Sample Code
 ```python
 import n2db
