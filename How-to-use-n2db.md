@@ -24,18 +24,18 @@ n2db の使い方や内容などを説明するページ.
 #### Drive
 ```
 /Mydrive/NECST_FILE_IO/Monitor/Project/Table/year/month/"Table-yyyymmdd"
-                          |       |
-                          |       LTablename.cnf                       
-                          LPROJECTname.cnf
-                          Ln2db.cnf
+                                  |      |
+                                  |      L Tablename.cnf                       
+                                  L PROJECTname.cnf
+                                  L n2db.cnf
 ```
 
 #### Local
 ```
 n2db/config/Project/Tablename.cnf
-       |     |
-       |     L PROJECTname.cnf
-       L- n2db.cnf
+                |     |
+                |     L PROJECTname.cnf
+                L n2db.cnf
 ```
 
 ## 動作環境
